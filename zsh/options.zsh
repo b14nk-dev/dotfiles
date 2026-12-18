@@ -16,7 +16,7 @@ setopt HIST_IGNORE_SPACE
 setopt HIST_REDUCE_BLANKS
 setopt HIST_SAVE_NO_DUPS
 setopt SHARE_HISTORY
-setopt EXTENDED_HISTORY 
+setopt EXTENDED_HISTORY
 setopt INC_APPEND_HISTORY
 
 # Navigation
@@ -69,3 +69,5 @@ export FZF_DEFAULT_OPTS="
 --color=spinner:#D4B782,pointer:#888888
 "
 
+# Zoxide
+eval "$(zoxide init zsh --cmd cd)"

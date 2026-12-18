@@ -1,0 +1,8 @@
+/* git clone https://github.com/taigrr/hyprls ~/.local/share/hyprls */
+
+{
+  "runtime.version": "Lua 5.4",
+  "diagnostics.globals": ["hl"],
+  "workspace.library": ["/home/b14nk/.local/share/hyprls/library"],
+  "workspace.checkThirdParty": false
+}

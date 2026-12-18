@@ -1,4 +1,4 @@
-programs = require("modules.programs")
+local programs = require("modules.programs")
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
@@ -71,3 +71,20 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+-- Screenshots
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.submap("screenshot"))
+hl.define_submap("screenshot", "reset", function()
+	hl.bind("Q", hl.dsp.exec_cmd("screenshot --quick"))
+	hl.bind("R", hl.dsp.exec_cmd("screenshot --region"))
+	hl.bind("W", hl.dsp.exec_cmd("screenshot --window"))
+	hl.bind("M", hl.dsp.exec_cmd("screenshot --monitor"))
+
+	hl.bind("SHIFT + Q", hl.dsp.exec_cmd("screenshot --quick --clipboard"))
+	hl.bind("SHIFT + R", hl.dsp.exec_cmd("screenshot --region --clipboard"))
+	hl.bind("SHIFT + W", hl.dsp.exec_cmd("screenshot --window --clipboard"))
+	hl.bind("SHIFT + M", hl.dsp.exec_cmd("screenshot --monitor --clipboard"))
+
+	hl.bind("C", hl.dsp.exec_cmd("screenshot --color"))
+	hl.bind("Escape", hl.dsp.submap("reset"))
+end)
