@@ -1,7 +1,103 @@
 #!/bin/bash
 
-SCREENSHOT_DIR="$HOME/Pictures/Screenshots"
+set -euo pipefail
+
+SCREENSHOT_DIR="$HOME/Pictures/screenshots"
+FILENAME="screenshot_$(date +%Y%m%d_%H%M%S_%N).png"
+OUTPUT="$SCREENSHOT_DIR/$FILENAME"
+
+notify() {
+	notify-send "Screenshot" "$1"
+}
+
+usage() {
+	echo "Usage: screenshot [MODE] [--clipboard]"
+	echo
+	echo "Modes:"
+	echo " --quick    Capture all outpu"
+	echo " --region   Capture selected region"
+	echo " --monitor  Capture focused monitor"
+	echo " --window   Capture focused window"
+	echo " --color    Pick a color and copy HEX value"
+	exit 1
+}
+
+[[ $# -ge 1 ]] || usage
+
+MODE="$1"
+shift
+
+if [[ "$MODE" == "--color" ]]; then
+	color=$(hyprpicker -a)
+	wl-copy "$color"
+	notify "Color is copied!: $color"
+	exit 0
+fi
+
+CLIPBOARD=false
+
+while [[ $# -gt 0 ]]; do
+	case "$1" in
+	--clipboard)
+		CLIPBOARD=true
+		;;
+	*)
+		usage
+		;;
+	esac
+	shift
+done
 
 if [[ ! -d "$SCREENSHOT_DIR" ]]; then
 	mkdir -p "$SCREENSHOT_DIR"
 fi
+
+case "$MODE" in
+--region)
+	geometry=$(slurp) || exit 0
+	[[ ! -e "$OUTPUT" ]] || {
+		notify "Screenshot already exists: $OUTPUT" >&2
+		exit 1
+	}
+	grim -g "$geometry" "$OUTPUT"
+	;;
+--monitor)
+	monitor=$(hyprctl -j monitors |
+		jq -r '.[] | select(.focused == true) | .name')
+	[[ -n "$monitor" ]] || exit 1
+	[[ ! -e "$OUTPUT" ]] || {
+		notify "Screenshot already exists: $OUTPUT" >&2
+		exit 1
+	}
+	grim -o "$monitor" "$OUTPUT"
+	;;
+--window)
+	geometry=$(hyprctl -j activewindow | jq -r '
+      if .address == "" then empty
+      else "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"
+      end
+    ')
+	[[ -n "$geometry" ]] || exit 1
+	[[ ! -e "$OUTPUT" ]] || {
+		notify "Screenshot already exists: $OUTPUT" >&2
+		exit 1
+	}
+	grim -c -g "$geometry" "$OUTPUT"
+	;;
+--quick)
+	[[ ! -e "$OUTPUT" ]] || {
+		notify "Screenshot already exists: $OUTPUT" >&2
+		exit 1
+	}
+	grim "$OUTPUT"
+	;;
+*)
+	usage
+	;;
+esac
+
+if [[ "$CLIPBOARD" == true ]]; then
+	wl-copy <"$OUTPUT"
+fi
+
+notify "Screenshot saved!"

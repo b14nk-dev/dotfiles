@@ -21,6 +21,7 @@ function push(){
 alias cls='clear'
 alias vim='nvim'
 alias reload="source ~/.zshrc"
+alias cd="zoxide"
 
 # Listing
 alias ls="ls -l --color=always"
