@@ -14,6 +14,10 @@ function rgf(){
 	rg --line-number --column --no-heading . | fzf
 }
 
+function push(){
+  git add . && git commit -m "$1" && git push
+}
+
 alias cls='clear'
 alias vim='nvim'
 alias reload="source ~/.zshrc"
@@ -29,4 +33,4 @@ alias uninstall="sudo pacman -Rns"
 alias add="yay -S --needed --noconfirm"
 alias remove="yay -Rns"
 alias installed='pacman -Q'
-alias cleanup='sudo pacman -Sc'
+alias cleanup='sudo pacman -Sc && yay -Sc'

@@ -2,3 +2,5 @@ nvm
 rustup
 python
 uv
+keyd
+github-cli
