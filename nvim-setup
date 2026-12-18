@@ -1,0 +1,36 @@
+npm install -g \ @angular/language-server \
+  bash-language-server \
+  vscode-langservers-extracted \
+  dockerfile-language-server-nodejs \
+  pyright \
+  @tailwindcss/language-server \
+  typescript typescript-language-server \
+  yaml-language-server \
+  prettier eslint htmlhint stylelint jsonlint markdownlint-cli2
+
+
+rustup default stable
+
+rustup component add rustfmt clippy rust-analyzer
+
+uv tool install ruff
+uv tool install yamllint
+uv tool update-shell
+
+
+# pacman
+sudo pacman -S --needed --noconfirm \
+lua-language-server \
+stylua \
+shfmt \
+taplo \
+marksman \
+shellcheck \
+luacheck \
+tree-sitter-cli \
+harper
+
+
+# yay
+yay -S --needed --noconfirm hadolint-bin
+

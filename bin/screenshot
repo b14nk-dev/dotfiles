@@ -1,0 +1,9 @@
+#!/bin/bash
+
+SCREENSHOT_DIR="$HOME/Pictures/Screenshots"
+
+
+if [[ ! -d "$SCREENSHOT_DIR" ]]; then
+	mkdir -p "$SCREENSHOT_DIR"
+fi
+

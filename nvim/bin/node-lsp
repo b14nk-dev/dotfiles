@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+server=${1:?missing language-server executable}
+shift
+
+nvm_dir=${NVM_DIR:-$HOME/.nvm}
+for node_root in "$nvm_dir"/versions/node/*; do
+	server_path="$node_root/bin/$server"
+	if [ -x "$server_path" ]; then
+		PATH="$node_root/bin:$PATH"
+		export PATH
+		exec "$server_path" "$@"
+	fi
+done
+
+if command -v "$server" >/dev/null 2>&1; then
+	exec "$server" "$@"
+fi
+
+echo "Neovim LSP server not found in any nvm Node installation or on PATH: $server" >&2
+exit 127

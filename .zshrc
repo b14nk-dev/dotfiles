@@ -23,10 +23,14 @@ CONFIG_DIR="$HOME/.config/zsh"
 
 for config_file in \
 	"$CONFIG_DIR/options.zsh" \
-	"$CONFIG_DIR/aliases.zsh" 
+	"$CONFIG_DIR/aliases.zsh"
 do
 	[[ -r "$config_file" ]] && source "$config_file"
 done
 
 source <(fzf --zsh)
-export PATH="$HOME/.b14nk:$PATH"
+export PATH="$HOME/.b14nk/bin:/usr/lib/rustup/bin:$PATH"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

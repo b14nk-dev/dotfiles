@@ -25,6 +25,8 @@ alias lsa="ls -la --color=always"
 # System
 alias update="sudo pacman -Syu && yay -Syu"
 alias install="sudo pacman -S --needed --noconfirm"
+alias uninstall="sudo pacman -Rns"
 alias add="yay -S --needed --noconfirm"
+alias remove="yay -Rns"
 alias installed='pacman -Q'
 alias cleanup='sudo pacman -Sc'
